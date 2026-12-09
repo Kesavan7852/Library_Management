@@ -1,0 +1,80 @@
+openapi: 3.0.3
+info:
+  title: Smart Library Management API
+  version: 1.0.0
+  description: REST API for authors, books, members and borrowing.
+servers:
+  - url: http://localhost:8000
+paths:
+  /api/authors/:
+    get:
+      summary: List authors
+      responses:
+        '200': { description: Authors returned }
+    post:
+      summary: Create author
+      responses:
+        '201': { description: Author created }
+  /api/books/:
+    get:
+      summary: List books
+      parameters:
+        - in: query
+          name: available
+          schema: { type: boolean }
+      responses:
+        '200': { description: Books returned }
+    post:
+      summary: Create book
+      responses:
+        '201': { description: Book created }
+  /api/members/:
+    get:
+      summary: List members
+      responses:
+        '200': { description: Members returned }
+    post:
+      summary: Register member
+      responses:
+        '201': { description: Member registered }
+  /api/borrows/:
+    post:
+      summary: Borrow a book
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [book, member]
+              properties:
+                book: { type: integer }
+                member: { type: integer }
+      responses:
+        '201': { description: Book borrowed }
+        '400': { description: Business rule validation failed }
+  /api/borrows/{id}/return/:
+    post:
+      summary: Return a borrowed book
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Book returned }
+  /api/members/{id}/borrows/:
+    get:
+      summary: Get member borrowing history
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Borrowing history returned }
+  /api/info/:
+    get:
+      summary: Get application name and version
+      responses:
+        '200': { description: Application information }
